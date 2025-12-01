@@ -178,7 +178,7 @@ while sair == "ficar":
     #registrar notas
     elif usuario == 2:
 
-      Lista = []
+      
       print('\n1 - Registrar Nota pelo Nome do Aluno \n2 - Registrar Nota pela Matricula do Aluno')
       registro = int(input('\nUsuario: '))
 
@@ -194,6 +194,14 @@ while sair == "ficar":
             #só registra se ainda não houver nota
             if aluno['nota'] == -1:
               aluno['nota'] = Nota
+              nota_valida = False
+              while not nota_valida:
+                if 0 <= Nota <= 10:
+                  aluno['nota'] = Nota
+                  nota_valida = True
+                else:
+                  print('\n⚠ Nota inválida! Deve ser entre 0 e 10.')
+                  Nota = float(input(f"\nDigite uma nova nota que sera registrada: "))
               print("\n✅ Nota Cadastrada com Sucesso!")
             else:
               print('\n⚠Aluno já possui nota!')
@@ -210,6 +218,14 @@ while sair == "ficar":
             Nota = float(input(f"\nNota que sera registrada: "))
             if aluno['nota'] == -1:
               aluno['nota'] = Nota
+              nota_valida = False
+              while not nota_valida:
+                if 0 <= Nota <= 10:
+                  aluno['nota'] = Nota
+                  nota_valida = True
+                else:
+                  print('\n⚠ Nota inválida! Deve ser entre 0 e 10.')
+                  Nota = float(input(f"\nDigite uma nova nota que sera registrada: "))
               print("\n✅ Nota Cadastrada com Sucesso!")
             else:
               print('\n⚠Aluno já possui nota!')
